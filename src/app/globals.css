@@ -29,17 +29,47 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom MapLibre editorial popup styling */
+/* Custom MapLibre editorial popup styling for all anchor placements */
 .maplibregl-popup-content {
   background: #fffdf9 !important;
   color: #181614 !important;
   border: 1px solid #dfd6c5 !important;
-  border-radius: 12px !important;
-  padding: 12px 14px !important;
-  box-shadow: 0 10px 25px -10px rgba(24, 22, 20, 0.25) !important;
+  border-radius: 14px !important;
+  padding: 13px 15px !important;
+  box-shadow: 0 12px 30px -12px rgba(24, 22, 20, 0.28) !important;
   font-family: var(--font-jakarta), system-ui, sans-serif !important;
 }
 
-.maplibregl-popup-tip {
+.maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: #fffdf9 !important;
+}
+
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
   border-top-color: #fffdf9 !important;
+}
+
+.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: #fffdf9 !important;
+}
+
+.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: #fffdf9 !important;
+}
+
+.maplibregl-popup-close-button {
+  color: #5c544b !important;
+  font-size: 16px !important;
+  padding: 2px 6px !important;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
 }

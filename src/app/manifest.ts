@@ -5,16 +5,16 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "kolkata. — City of Joy Guide",
     short_name: "kolkata.",
     description:
-      "Experience Kolkata like a local — dish-first food guide, heritage trails, and personalised itineraries.",
+      "Experience Kolkata like a local — dish-first food guide, heritage trails, and practical itineraries.",
     start_url: "/",
     display: "standalone",
     background_color: "#f8f4ec",
     theme_color: "#181614",
     icons: [
       {
-        src: "/images/hero-kolkata.jpg",
-        sizes: "512x512",
-        type: "image/jpeg",
+        src: "/favicon.ico",
+        sizes: "any",
+        type: "image/x-icon",
       },
     ],
   };

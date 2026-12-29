@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { CheckCircle2, Database, KeyRound, Cloud } from "lucide-react";
 import {
   BEYOND_DESTINATIONS,
@@ -7,8 +8,14 @@ import {
   EXPERIENCES,
   NEIGHBORHOODS,
   PLACES,
+  STORIES,
   TRAILS,
 } from "@/data/kolkata";
+
+export const metadata: Metadata = {
+  title: "Editorial Status — kolkata.",
+  robots: { index: false, follow: false },
+};
 
 export default function AdminPage() {
   const hasDb = Boolean(process.env.DATABASE_URL);
@@ -22,7 +29,8 @@ export default function AdminPage() {
     { label: "Eateries", count: EATERIES.length, target: "100 (Phase 1)" },
     { label: "Themed Trails", count: TRAILS.length, target: "6" },
     { label: "Experiences", count: EXPERIENCES.length, target: "20 partners" },
-    { label: "What's On Events", count: EVENTS.length, target: "Weekly refresh" },
+    { label: "What's On Listings", count: EVENTS.length, target: "Weekly refresh" },
+    { label: "Stories", count: STORIES.length, target: "20+" },
     { label: "Beyond Kolkata", count: BEYOND_DESTINATIONS.length, target: "10" },
   ];
 
@@ -30,36 +38,36 @@ export default function AdminPage() {
     <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 space-y-10">
       <header className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">
-          Protected Route Preview (Wire Clerk Role Guard)
+          Internal Overview (noindex — add auth guard before production editing)
         </p>
         <h1 className="font-serif text-5xl font-semibold text-ink">
           Editorial &amp; Infrastructure Status
         </h1>
         <p className="text-sm text-ink-muted">
-          Track verified seed coverage and live $0 free-tier environment connections.
+          Track curated content coverage and environment connections. Public
+          footer links to this route have been removed.
         </p>
       </header>
 
-      {/* Stack Connection Status */}
       <div className="grid gap-4 md:grid-cols-3">
         {[
           {
             icon: Database,
             title: "NeonDB (Postgres + Drizzle)",
             connected: hasDb,
-            hint: "Set DATABASE_URL in .env.local & run `npx tsx src/db/seed.ts`",
+            hint: "Set DATABASE_URL in .env.local to enable live newsletter/waitlist storage.",
           },
           {
             icon: KeyRound,
-            title: "Clerk Auth (10k MAU free)",
+            title: "Auth Provider",
             connected: hasClerk,
-            hint: "Add Clerk keys in .env.local to protect /admin & sync saved plans",
+            hint: "Configure authentication middleware to restrict /admin before enabling CMS edits.",
           },
           {
             icon: Cloud,
             title: "Cloudflare R2 Media",
             connected: hasR2,
-            hint: "Currently serving local WebP/JPG assets from /public/images/",
+            hint: "Serving curated local JPG assets from /public/images/.",
           },
         ].map(({ icon: Icon, title, connected, hint }) => (
           <div
@@ -75,7 +83,7 @@ export default function AdminPage() {
                     : "bg-parchment text-ink-muted"
                 }`}
               >
-                {connected ? "Connected" : "Fallback mode"}
+                {connected ? "Connected" : "Static mode"}
               </span>
             </div>
             <h2 className="font-serif text-xl font-semibold text-ink">{title}</h2>
@@ -84,14 +92,13 @@ export default function AdminPage() {
         ))}
       </div>
 
-      {/* Entity Coverage */}
       <div className="rounded-2xl border border-line bg-ivory overflow-hidden">
         <div className="border-b border-line px-6 py-4 flex items-center justify-between">
           <h2 className="font-serif text-2xl font-semibold text-ink">
-            Verified Content Coverage
+            Content Coverage
           </h2>
           <span className="inline-flex items-center gap-1 text-xs font-medium text-sage">
-            <CheckCircle2 className="h-4 w-4" /> 100% seed items verified
+            <CheckCircle2 className="h-4 w-4" /> Seed records active
           </span>
         </div>
         <div className="overflow-x-auto">
@@ -100,7 +107,7 @@ export default function AdminPage() {
               <tr>
                 <th className="px-6 py-3">Entity Table</th>
                 <th className="px-6 py-3">Loaded Count</th>
-                <th className="px-6 py-3">Strategy Target</th>
+                <th className="px-6 py-3">Target</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-line">

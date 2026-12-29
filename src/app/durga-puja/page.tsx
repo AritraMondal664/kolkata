@@ -1,10 +1,17 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Compass, Map, ShieldCheck } from "lucide-react";
 
+export const metadata: Metadata = {
+  title: "Durga Puja Guide — kolkata.",
+  description:
+    "Navigate Kolkata's UNESCO-listed Durga Puja festival with Metro-grouped zones, bonedi bari notes, etiquette, and late-night food stops.",
+};
+
 const MODULES = [
   {
-    title: "Pandal Discovery Map",
+    title: "Pandal Discovery Zones",
     desc: "Curated North, Central & South zones grouped by Metro corridor so you walk less and see more.",
   },
   {
@@ -30,12 +37,13 @@ export default function DurgaPujaPage() {
           alt="Illuminated Durga Puja pandal interior in Kolkata"
           fill
           priority
+          sizes="100vw"
           className="object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/45 to-transparent" />
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-14 pt-24 sm:px-6 lg:px-8 text-ivory space-y-4">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-tram">
-            Seasonal Flagship Microsite
+            Autumn Festival Special
           </p>
           <h1 className="font-serif text-5xl sm:text-6xl font-semibold">
             Durga Puja in Kolkata
@@ -46,16 +54,16 @@ export default function DurgaPujaPage() {
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Link
-              href="/map?trail=north-kolkata-heritage-trail"
+              href="/map?trail=durga-puja-north-zone"
               className="inline-flex items-center gap-2 rounded-full bg-tram px-6 py-3 text-sm font-semibold text-ink hover:bg-ivory transition-colors"
             >
-              <Map className="h-4 w-4" /> Explore Puja zone map
+              <Map className="h-4 w-4" /> Open North Puja zone map
             </Link>
             <Link
-              href="/plan"
+              href="/map?trail=durga-puja-south-zone"
               className="inline-flex items-center gap-2 rounded-full border border-ivory/40 px-6 py-3 text-sm font-semibold text-ivory hover:bg-ivory hover:text-ink transition-colors"
             >
-              <Compass className="h-4 w-4" /> Plan hopping route
+              <Compass className="h-4 w-4" /> South Art Zone map
             </Link>
           </div>
         </div>
@@ -79,11 +87,11 @@ export default function DurgaPujaPage() {
         <div className="rounded-2xl border border-sage/30 bg-sage/10 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-sage">
-              <ShieldCheck className="h-4 w-4" /> Trust principle
+              <ShieldCheck className="h-4 w-4" /> Editorial honesty
             </p>
             <p className="text-sm text-ink">
-              Live crowd density and traffic diversions are intentionally not
-              advertised as live until verified official data partnerships are in place.
+              We do not display simulated live crowd density or road diversions.
+              Follow Kolkata Police official advisories during festival nights.
             </p>
           </div>
           <Link

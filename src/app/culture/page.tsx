@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { STORIES } from "@/data/kolkata";
+
+export const metadata: Metadata = {
+  title: "Culture & Stories — kolkata.",
+  description:
+    "Essays, field notes, communities, and useful Bengali phrases to understand Kolkata beyond the guidebook checklist.",
+};
 
 const PHRASES = [
   { bengali: "Nomoshkar", meaning: "Respectful hello / goodbye" },
@@ -25,47 +33,55 @@ export default function CulturePage() {
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 space-y-16">
       <header className="max-w-2xl space-y-3">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">
-          Brand Differentiation · Living City
+          Essays &amp; Field Notes
         </p>
         <h1 className="font-serif text-5xl font-semibold tracking-tight text-ink">
           Culture &amp; Stories
         </h1>
         <p className="text-base leading-relaxed text-ink-muted">
-          Built with local historians, community voices, and writers — because
-          Kolkata is not a museum frozen in amber, it is a living conversation.
+          Written with local historians, community voices, and photographers —
+          because Kolkata is not a museum frozen in amber, it is a living
+          conversation.
         </p>
       </header>
 
       {/* Stories */}
       <section className="grid gap-6 md:grid-cols-3">
         {STORIES.map((story) => (
-          <article
+          <Link
             key={story.id}
-            className="overflow-hidden rounded-2xl border border-line bg-ivory flex flex-col"
+            href={`/stories/${story.slug}`}
+            className="group overflow-hidden rounded-2xl border border-line bg-ivory flex flex-col hover:border-terracotta/60 transition-colors"
           >
-            <div className="relative aspect-[4/3]">
+            <div className="relative aspect-[4/3] overflow-hidden">
               <Image
                 src={story.image}
                 alt={story.title}
                 fill
-                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </div>
             <div className="p-6 flex flex-col flex-1 space-y-2">
               <p className="text-[11px] font-semibold uppercase tracking-wider text-terracotta">
                 {story.series}
               </p>
-              <h2 className="font-serif text-2xl font-semibold text-ink">
+              <h2 className="font-serif text-2xl font-semibold text-ink group-hover:text-terracotta transition-colors">
                 {story.title}
               </h2>
               <p className="text-sm leading-relaxed text-ink-muted">
                 {story.excerpt}
               </p>
-              <p className="mt-auto pt-4 text-xs text-ink-muted border-t border-line/70">
-                {story.author} · {story.role} · {story.readTime}
-              </p>
+              <div className="mt-auto pt-4 flex items-center justify-between text-xs text-ink-muted border-t border-line/70">
+                <span>
+                  {story.author} · {story.readTime}
+                </span>
+                <span className="inline-flex items-center gap-1 font-semibold text-terracotta">
+                  Read <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </div>
             </div>
-          </article>
+          </Link>
         ))}
       </section>
 

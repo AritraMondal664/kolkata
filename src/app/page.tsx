@@ -18,26 +18,27 @@ export default function HomePage() {
     <div className="bg-cream">
       {/* 1. Editorial Hero */}
       <section className="relative overflow-hidden border-b border-line">
-        <div className="relative min-h-[78vh] flex items-end">
+        <div className="relative min-h-[76vh] sm:min-h-[82vh] flex items-end">
           <Image
             src="/images/victoria-memorial.jpg"
             alt="Victoria Memorial Hall in Kolkata reflected in water at golden hour"
             fill
             priority
-            className="object-cover object-center"
+            sizes="100vw"
+            className="object-cover object-[center_42%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/35 to-ink/10" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-ink/10" />
 
           <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-28 sm:px-6 lg:px-8">
             <div className="max-w-3xl space-y-6">
-              <p className="inline-flex items-center gap-2 rounded-full border border-ivory/30 bg-ink/40 px-3.5 py-1 text-xs font-medium tracking-wide text-ivory backdrop-blur-sm">
+              <p className="inline-flex items-center gap-2 rounded-full border border-ivory/30 bg-ink/45 px-3.5 py-1 text-xs font-medium tracking-wide text-ivory backdrop-blur-sm">
                 <Sparkles className="h-3 w-3 text-tram" />
                 An insider&apos;s guide to the City of Joy
               </p>
 
-              <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.02] tracking-tight text-ivory">
+              <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold leading-[1.03] tracking-tight text-ivory text-balance">
                 A city you don&apos;t just see.{" "}
-                <span className="italic text-tram">You feel.</span>
+                <span className="italic text-tram whitespace-nowrap">You feel.</span>
               </h1>
 
               <p className="max-w-xl text-base sm:text-lg leading-relaxed text-ivory/85">
@@ -55,12 +56,11 @@ export default function HomePage() {
                 </Link>
                 <Link
                   href="/plan"
-                  className="inline-flex items-center gap-2 rounded-full border border-ivory/50 bg-ink/30 px-6 py-3 text-sm font-semibold text-ivory backdrop-blur-sm hover:bg-terracotta hover:border-terracotta transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-ivory/50 bg-ink/35 px-6 py-3 text-sm font-semibold text-ivory backdrop-blur-sm hover:bg-terracotta hover:border-terracotta transition-colors"
                 >
                   Plan My Trip
                 </Link>
                 <Link
-
                   href="/map"
                   className="inline-flex items-center gap-2 px-3 py-2 text-sm font-medium text-ivory/90 underline underline-offset-4 hover:text-tram transition-colors"
                 >
@@ -126,7 +126,7 @@ export default function HomePage() {
               subtitle: "Dish-first discovery from puchka lanes to slow-braised classics.",
               href: "/eat",
               image: "/images/kolkata-biryani.jpg",
-              badge: "Flagship Guide",
+              badge: "Food Guide",
             },
             {
               title: "History & culture lovers",
@@ -153,6 +153,7 @@ export default function HomePage() {
                   src={card.image}
                   alt={card.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute left-4 top-4 rounded-full bg-cream/92 px-3 py-1 text-[11px] font-semibold tracking-wide text-ink">
@@ -175,15 +176,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. 48 Hours Feature */}
+      {/* 4. 48 Hours Feature (distinct Park Street evening photography) */}
       <section className="border-y border-line bg-parchment/60">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6 relative aspect-[4/3] overflow-hidden rounded-2xl border border-line">
               <Image
-                src="/images/victoria-memorial.jpg"
-                alt="Victoria Memorial at golden hour"
+                src="/images/park-street-evening.jpg"
+                alt="Park Street in Kolkata glowing warmly at dusk"
                 fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
               />
             </div>
@@ -196,9 +198,9 @@ export default function HomePage() {
               </h2>
               <p className="text-base leading-relaxed text-ink-muted">
                 Dawn flowers under Howrah Bridge, coffee-house adda on College
-                Street, golden light on Victoria Memorial, and Kolkata biryani
-                after dusk — grouped geographically so you spend your time living,
-                not sitting in traffic.
+                Street, golden light on Victoria Memorial, and Park Street after
+                dusk — grouped geographically so you spend your time living, not
+                sitting in traffic.
               </p>
               <div className="grid grid-cols-3 gap-4 border-y border-line py-4 text-center">
                 <div>
@@ -207,13 +209,16 @@ export default function HomePage() {
                 </div>
                 <div>
                   <p className="font-serif text-2xl font-bold text-ink">8 Stops</p>
-                  <p className="text-xs text-ink-muted">Zero rush</p>
+                  <p className="text-xs text-ink-muted">Clustered zones</p>
                 </div>
                 <div>
-                  <p className="font-serif text-2xl font-bold text-ink">₹1,800</p>
-                  <p className="text-xs text-ink-muted">Est. daily</p>
+                  <p className="font-serif text-2xl font-bold text-ink">₹1.2–1.8k</p>
+                  <p className="text-xs text-ink-muted">Est. / day*</p>
                 </div>
               </div>
+              <p className="text-[11px] text-ink-muted -mt-2">
+                *Indian adult admissions + meals + local transit. Excludes accommodation.
+              </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   href="/plan?duration=2d"
@@ -223,10 +228,10 @@ export default function HomePage() {
                   Build this 2-day plan
                 </Link>
                 <Link
-                  href="/map"
+                  href="/guide"
                   className="inline-flex items-center gap-2 rounded-full border border-ink/25 bg-ivory px-6 py-3 text-sm font-semibold text-ink hover:border-ink transition-colors"
                 >
-                  Preview route on map
+                  First-timer essentials
                 </Link>
               </div>
             </div>
@@ -240,7 +245,7 @@ export default function HomePage() {
           <div>
             <p className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">
               <Utensils className="h-3.5 w-3.5" />
-              Dish-first discovery
+              What to eat first
             </p>
             <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-ink">
               Taste the city
@@ -258,7 +263,7 @@ export default function HomePage() {
           {featuredDishes.map((dish) => (
             <Link
               key={dish.id}
-              href={`/eat?dish=${dish.slug}`}
+              href={`/eat/${dish.slug}`}
               className="group overflow-hidden rounded-2xl border border-line bg-ivory transition-shadow hover:shadow-lg"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
@@ -266,6 +271,7 @@ export default function HomePage() {
                   src={dish.image}
                   alt={dish.name}
                   fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute right-3 top-3 rounded-full bg-ink/80 px-2.5 py-1 text-[11px] font-medium text-ivory">
@@ -302,15 +308,15 @@ export default function HomePage() {
           <div className="grid gap-10 lg:grid-cols-12 items-center">
             <div className="lg:col-span-6 space-y-5">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-tram">
-                Signature Product
+                Interactive city guide
               </p>
               <h2 className="font-serif text-4xl sm:text-5xl font-semibold leading-tight">
-                The Kolkata Map &amp; Themed Trails
+                The Kolkata Map &amp; Walking Trails
               </h2>
               <p className="text-sm sm:text-base leading-relaxed text-ivory/75">
-                Interactive vector maps powered by MapLibre &amp; OpenFreeMap.
-                Toggle between heritage, food, photography, hidden gems, and
-                events — then save curated trails offline before you step out.
+                Explore landmarks, Metro hubs, food stops, and quiet corners on
+                one map — then open any curated trail directly in Google Maps for
+                turn-by-turn street directions.
               </p>
               <div className="flex flex-wrap gap-2 pt-1">
                 {TRAILS.map((trail) => (
@@ -365,7 +371,7 @@ export default function HomePage() {
               <div className="flex items-end justify-between">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">
-                    Integrated editorial
+                    Essays &amp; field notes
                   </p>
                   <h2 className="mt-1 font-serif text-4xl font-semibold text-ink">
                     Stories from the streets
@@ -382,7 +388,7 @@ export default function HomePage() {
                 {STORIES.map((story) => (
                   <Link
                     key={story.id}
-                    href="/culture"
+                    href={`/stories/${story.slug}`}
                     className="group flex flex-col sm:flex-row gap-4 rounded-2xl border border-line bg-ivory p-4 hover:border-terracotta/50 transition-colors"
                   >
                     <div className="relative h-28 sm:w-40 shrink-0 overflow-hidden rounded-xl">
@@ -390,6 +396,7 @@ export default function HomePage() {
                         src={story.image}
                         alt={story.title}
                         fill
+                        sizes="(max-width: 640px) 100vw, 160px"
                         className="object-cover"
                       />
                     </div>
@@ -437,10 +444,10 @@ export default function HomePage() {
                 {featuredEvents.map((ev) => (
                   <Link
                     key={ev.id}
-                    href="/whats-on"
+                    href={`/map?event=${ev.slug}`}
                     className="block rounded-2xl border border-line bg-ivory p-5 hover:border-sage transition-colors"
                   >
-                    <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider">
                       <span className="text-sage">{ev.category}</span>
                       <span className="text-ink-muted">{ev.dateLabel}</span>
                     </div>
@@ -452,7 +459,7 @@ export default function HomePage() {
                 ))}
               </div>
 
-              {/* Durga Puja Flagship Card */}
+              {/* Durga Puja Special Card */}
               <Link
                 href="/durga-puja"
                 className="group relative block overflow-hidden rounded-2xl border border-line"
@@ -462,12 +469,13 @@ export default function HomePage() {
                     src="/images/durga-puja.jpg"
                     alt="Illuminated Durga Puja pandal interior"
                     fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent" />
                   <div className="absolute bottom-4 left-5 right-5 text-ivory">
                     <p className="text-[11px] font-semibold uppercase tracking-widest text-tram">
-                      Seasonal Flagship Microsite
+                      Autumn in Kolkata
                     </p>
                     <h3 className="font-serif text-2xl font-semibold">
                       The Durga Puja Guide →
@@ -490,8 +498,8 @@ export default function HomePage() {
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-muted">
           Tell us how long you&apos;re staying, who you&apos;re with, and what you love
-          to eat. We&apos;ll assemble a grounded, neighbourhood-smart itinerary you
-          can save offline.
+          to eat. We&apos;ll assemble a neighbourhood-smart itinerary you can
+          print or save for your trip.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
@@ -502,10 +510,10 @@ export default function HomePage() {
             <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
-            href="/eat"
+            href="/guide"
             className="inline-flex items-center gap-2 rounded-full border border-line bg-ivory px-7 py-3.5 text-sm font-semibold text-ink hover:border-ink transition-colors"
           >
-            Browse dish-first food guide
+            Read first-timer essentials
           </Link>
         </div>
       </section>

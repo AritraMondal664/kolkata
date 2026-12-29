@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Map, Menu, Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -12,12 +12,22 @@ const NAV_ITEMS = [
   { label: "Experiences", href: "/experiences" },
   { label: "Culture", href: "/culture" },
   { label: "What's On", href: "/whats-on" },
+  { label: "Travel Guide", href: "/guide" },
   { label: "Beyond", href: "/beyond" },
 ];
 
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setMobileOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-cream/92 backdrop-blur-md">
@@ -31,7 +41,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-5">
           {NAV_ITEMS.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(item.href + "/");
@@ -39,6 +49,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
                   "text-sm font-medium transition-colors",
                   active
@@ -86,6 +97,8 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
             className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-full border border-line bg-ivory text-ink"
             aria-label="Toggle menu"
           >
@@ -96,18 +109,32 @@ export function Navbar() {
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-line bg-cream px-4 py-4">
+        <nav
+          id="mobile-nav-drawer"
+          aria-label="Mobile navigation"
+          className="lg:hidden border-t border-line bg-cream px-4 py-4"
+        >
           <div className="flex flex-col gap-1">
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm font-medium text-ink hover:bg-parchment"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const active =
+                pathname === item.href || pathname.startsWith(item.href + "/");
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(
+                    "rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-parchment text-terracotta"
+                      : "text-ink hover:bg-parchment"
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
             <Link
               href="/durga-puja"
               onClick={() => setMobileOpen(false)}
@@ -123,7 +150,7 @@ export function Navbar() {
               Plan My Trip
             </Link>
           </div>
-        </div>
+        </nav>
       )}
     </header>
   );
