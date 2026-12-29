@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Required for $0 Cloudflare Workers/Pages + R2 pre-optimized images
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     rules: {
       "*.css": {
